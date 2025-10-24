@@ -1,0 +1,44 @@
+.leaderboard-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 20px auto;
+  font-family: Arial, sans-serif;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.filter-buttons button {
+  padding: 5px 15px;
+  border: 1px solid #333;
+  background: white;
+   color: #333;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+.filter-buttons button.active {
+  background: #3282B8;
+  color: rgb(48, 47, 47);
+  border-color: #3282B8;
+}
+
+.filter-buttons button:hover:not(.active) {
+  background: #f0f0f0;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+.leaderboard-table th {
+  background-color: #f4f4f4;
+}

@@ -1,0 +1,8 @@
+<div class="wheel-container">
+  <div #wheel class="wheel">
+    <div class="sector" *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]">{{ n }}</div>
+  </div>
+  <input type="number" [(ngModel)]="inputNumber" placeholder="ნომერი 1-10" />
+  <button (click)="rotateWheel()">დაატრიალე</button>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</div>

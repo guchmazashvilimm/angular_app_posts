@@ -1,0 +1,52 @@
+<div class="users-container">
+  <h2>მომხმარებლების სია</h2>
+
+  <div *ngIf="loading" class="loading">
+    მომხმარებლების წამოღება...
+  </div>
+  <div class="search-container" *ngIf="!loading">
+    <input
+      type="text"
+      placeholder="ძებნა სახელით, გვარით ან მეილით"
+      class="search-input"
+      [(ngModel)]="searchText"
+      (input)="filterUsers()"
+    />
+  </div>
+
+  <div class="user-table-container" *ngIf="!loading">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>სახელი</th>
+          <th>გვარი</th>
+          <th>მეილი</th>
+          <th>ტელეფონი</th>
+          <th>კომპანიის სახელი</th>
+          <th>პოსტები</th>
+          <th> დავალებები</th>
+
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of filteredUsers">
+          <td>{{ getFirstName(user.name) }}</td>
+          <td>{{ getLastName(user.name) }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+          <td>{{ user.company.name }}</td>
+          <td>
+            <button 
+              [routerLink]="['/post']"
+              [queryParams]="{ userId: user.id }">
+              პოსტები
+            </button>
+          </td>
+          <td>
+          <button (click)="viewTodos(user.id)">დავალებები</button>
+</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

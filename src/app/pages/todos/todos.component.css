@@ -1,0 +1,55 @@
+.todos-container {
+  max-width: 1200px; 
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.todos-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+  gap: 20px;
+  margin-top: 20px;
+}
+.todo-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+.completed {
+  color: green;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.todo-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+
+.todo-card p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+  .todos-list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .todos-list {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .todo-card {
+    padding: 12px;
+  }
+}

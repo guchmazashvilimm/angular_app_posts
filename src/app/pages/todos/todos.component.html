@@ -1,0 +1,16 @@
+<section class="todos-container">
+  <h1 *ngIf="userId">მომხმარებლის დავალებები</h1>
+  <h1 *ngIf="!userId">ყველა დავალება</h1>
+
+  <div *ngIf="loading" class="loading">იტვირთება...</div>
+
+  <div *ngIf="!loading && todos.length > 0" class="todos-list">
+    <div class="todo-card" *ngFor="let todo of todos">
+      <p [ngClass]="{'completed': todo.completed}">{{ todo.title }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && todos.length === 0">
+    <p>ამ მომხმარებელს დავალებები არ აქვს.</p>
+  </div>
+</section>

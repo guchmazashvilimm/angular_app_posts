@@ -1,0 +1,28 @@
+<div class="leaderboard-container">
+  <div class="filter-buttons">
+    <button 
+      *ngFor="let week of weekTypes" 
+      [ngClass]="{'active': activeWeek === week}"
+      (click)="filterByWeek(week)">
+      {{ week }}
+    </button>
+  </div>
+  <table class="leaderboard-table">
+    <thead>
+      <tr>
+        <th>Place</th>
+        <th>Login</th>
+        <th>Customer ID</th>
+        <th>Week</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of filteredLeaderboard">
+        <td>{{ item.place }}</td>
+        <td>{{ item.loginName }}</td>
+        <td>{{ item.customerId }}</td>
+        <td>{{ item.week }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
